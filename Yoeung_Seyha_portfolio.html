@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yoeung Seyha — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --white: #f9f9f6;
+    --off: #f2f2ee;
+    --green: #1a3d2b;
+    --green-mid: #2d6449;
+    --green-light: #4a9068;
+    --green-pale: #e8f0eb;
+    --ink: #1c1c1a;
+    --ink-soft: #4a4a46;
+    --ink-dim: #9a9a94;
+    --rule: #ddddd8;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 5vw;
+    background: rgba(249,249,246,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--green);
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5vw 6rem 5vw;
+    border-right: 1px solid var(--rule);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 2rem;
+    opacity: 0; animation: up 0.6s 0.1s forwards;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    opacity: 0; animation: up 0.6s 0.25s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--green);
+  }
+  .hero-role {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+    opacity: 0; animation: up 0.6s 0.4s forwards;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    max-width: 420px;
+    margin-bottom: 3rem;
+    opacity: 0; animation: up 0.6s 0.55s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: up 0.6s 0.7s forwards;
+  }
+  .btn-fill {
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--white); background: var(--green);
+    border: 1px solid var(--green);
+    padding: 0.8rem 2rem; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-fill:hover { background: var(--green-mid); }
+  .btn-ghost {
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--green); background: transparent;
+    border: 1px solid var(--green);
+    padding: 0.8rem 2rem; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { background: var(--green-pale); }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 6rem 5vw;
+    background: var(--off);
+    opacity: 0; animation: fadeIn 1s 0.5s forwards;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 3rem;
+    margin-bottom: 4rem;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .hero-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    object-fit: cover;
+    opacity: 0;
+    animation: fadeIn 1s 0.5s forwards;
+  }
+  .hero-availability {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.8rem; color: var(--ink-soft);
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .avail-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green-light);
+    animation: blink 2s infinite;
+  }
+
+  /* SECTION COMMONS */
+  .section-wrap { padding: 7rem 5vw; }
+  .section-wrap.ruled { border-top: 1px solid var(--rule); }
+  .section-wrap.tinted { background: var(--off); }
+
+  .section-header {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 4rem; align-items: baseline;
+    margin-bottom: 5rem;
+  }
+  .section-num {
+    font-size: 0.7rem; font-weight: 400;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-dim);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .section-title em { font-style: italic; color: var(--green); }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+  .about-body {
+    font-size: 1.05rem; color: var(--ink-soft);
+    line-height: 1.9;
+  }
+  .about-body p + p { margin-top: 1.2rem; }
+  .aside-block {
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .aside-block:last-child { border-bottom: 1px solid var(--rule); }
+  .aside-label {
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-dim);
+    margin-bottom: 0.75rem;
+  }
+  .aside-value {
+    font-size: 0.95rem; color: var(--ink);
+    font-weight: 400; line-height: 1.6;
+  }
+
+  /* SKILLS */
+  .skills-list {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .skill-block {
+    padding: 2.5rem 2.5rem 2.5rem 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-block:nth-child(3n) { border-right: none; padding-right: 0; }
+  .skill-block:nth-child(3n+1) { padding-left: 0; }
+  .skill-block:nth-last-child(-n+3) { border-bottom: none; }
+  .skill-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+  .skill-name {
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  .skill-items {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .skill-item {
+    font-size: 0.75rem; color: var(--green-mid);
+    background: var(--green-pale);
+    padding: 0.25rem 0.65rem;
+    border-radius: 2px;
+  }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; }
+  .project-row {
+    display: grid; grid-template-columns: 80px 1fr 1fr auto;
+    gap: 3rem; align-items: start;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--rule);
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .project-row:last-child { border-bottom: 1px solid var(--rule); }
+  .project-row:hover .project-row-title { color: var(--green); }
+  .project-index {
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    color: var(--ink-dim); padding-top: 0.3rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .project-row-title {
+    font-family: var(--serif);
+    font-size: 1.4rem; font-weight: 400;
+    color: var(--ink);
+    transition: color 0.2s;
+    line-height: 1.2;
+  }
+  .project-row-desc {
+    font-size: 0.88rem; color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .project-row-tags {
+    display: flex; flex-wrap: wrap; gap: 0.35rem;
+    justify-content: flex-end;
+    padding-top: 0.3rem;
+  }
+  .row-tag {
+    font-size: 0.68rem; letter-spacing: 0.05em;
+    color: var(--ink-dim);
+    border: 1px solid var(--rule);
+    padding: 0.2rem 0.55rem;
+    white-space: nowrap;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+  .contact-intro {
+    font-size: 1.05rem; color: var(--ink-soft);
+    line-height: 1.85; margin-bottom: 3rem;
+  }
+  .contact-channels { display: flex; flex-direction: column; }
+  .contact-channel {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+    text-decoration: none;
+    transition: padding-left 0.2s;
+  }
+  .contact-channel:last-child { border-bottom: 1px solid var(--rule); }
+  .contact-channel:hover { padding-left: 0.5rem; }
+  .ch-label {
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-dim);
+  }
+  .ch-value { font-size: 0.9rem; color: var(--green); }
+  .ch-arrow { color: var(--ink-dim); font-size: 1rem; transition: transform 0.2s; }
+  .contact-channel:hover .ch-arrow { transform: translate(4px,-4px); color: var(--green); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field label {
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-dim);
+  }
+  .field input, .field textarea {
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 300;
+    color: var(--ink); background: transparent;
+    border: none; border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0; outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--green); }
+  .field textarea { min-height: 100px; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 5vw;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 0.78rem; color: var(--ink-dim); }
+  .footer-copy span { color: var(--green); }
+  .footer-back {
+    font-size: 0.78rem; color: var(--ink-dim);
+    text-decoration: none; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-back:hover { color: var(--green); }
+
+  /* ANIMATIONS */
+  @keyframes up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 1px solid var(--rule); }
+    .hero-right { padding-top: 4rem; }
+    .section-header { grid-template-columns: 1fr; gap: 1rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-list { grid-template-columns: 1fr 1fr; }
+    .skill-block:nth-child(3n) { border-right: 1px solid var(--rule); }
+    .skill-block:nth-child(2n) { border-right: none; }
+    .project-row { grid-template-columns: 60px 1fr; gap: 1rem; }
+    .project-row-tags { display: none; }
+    nav { padding: 1rem 5vw; }
+    .nav-links { gap: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .skills-list { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cambodia Academy of Digital Technology</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Telecoms & Network Engineer</div>
+    <h1 class="hero-name">Seyha<br/><em>Yoeung</em><br/></h1>
+    <div class="hero-role">Open to new opportunities · Worldwide</div>
+    <p class="hero-desc">
+      Designing and operating the networks that keep the world connected. Specializing in enterprise infrastructure, telecoms systems, and resilient architectures built for the long run.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-fill">View Work</a>
+      <a href="#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="IDTB110269.jpg" alt="Picture" class="hero-image">
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Projects Deployed</div>
+      </div>
+      <div>
+        <div class="stat-num">99.9%</div>
+        <div class="stat-label">Uptime Achieved</div>
+      </div>
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Enterprise Clients</div>
+      </div>
+    </div>
+    <div class="hero-availability">
+      <span class="avail-dot"></span>
+      Currently available for full-time roles and consulting
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-wrap ruled">
+  <div class="section-header reveal">
+    <div class="section-num">01 — About</div>
+    <h2 class="section-title">The engineer<br/>behind the <em>signal</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>
+        I'm a Telecommunications and Network Engineer with over eight years of experience designing, deploying, and optimizing mission-critical network infrastructure. My work spans enterprise WAN architecture, fiber optic systems, VoIP platforms, and next-generation telecom deployments.
+      </p>
+      <p>
+        I believe great network engineering is invisible — when it works, nobody notices. That pursuit of seamless reliability drives everything I build. I bring together deep protocol knowledge, hands-on hardware experience, and a systems-thinking mindset to solve complex infrastructure challenges.
+      </p>
+      <p>
+        Outside of engineering, I stay close to the evolving telecom landscape — particularly 5G core development, open-source networking, and network automation practices.
+      </p>
+    </div>
+    <div class="about-aside reveal" style="transition-delay:0.15s;">
+      <div class="aside-block">
+        <div class="aside-label">Location</div>
+        <div class="aside-value">Phnom Penh City, Cambodia</div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Specialization</div>
+        <div class="aside-value">Enterprise Networks · Telecom Systems · Network Automation · Cloud Engineer</div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Certifications</div>
+        <div class="aside-value">CCNP · CCIE · CompTIA Network+ · AWS Solutions Architect</div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Languages</div>
+        <div class="aside-value">English · Chinese</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-wrap tinted ruled">
+  <div class="section-header reveal">
+    <div class="section-num">02 — Skills</div>
+    <h2 class="section-title">Core <em>Competencies</em></h2>
+  </div>
+  <div class="skills-list">
+    <div class="skill-block reveal">
+      <div class="skill-icon">🔌</div>
+      <div class="skill-name">Network Protocols</div>
+      <div class="skill-items">
+        <span class="skill-item">TCP/IP</span>
+        <span class="skill-item">BGP</span>
+        <span class="skill-item">OSPF</span>
+        <span class="skill-item">MPLS</span>
+        <span class="skill-item">IS-IS</span>
+        <span class="skill-item">EIGRP</span>
+        <span class="skill-item">STP</span>
+        <span class="skill-item">VLAN</span>
+      </div>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.1s;">
+      <div class="skill-icon">📡</div>
+      <div class="skill-name">Telecommunications</div>
+      <div class="skill-items">
+        <span class="skill-item">VoIP</span>
+        <span class="skill-item">SIP</span>
+        <span class="skill-item">PSTN</span>
+        <span class="skill-item">4G/5G</span>
+        <span class="skill-item">DWDM</span>
+        <span class="skill-item">SDH/PDH</span>
+        <span class="skill-item">ISDN</span>
+      </div>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.2s;">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-name">Security</div>
+      <div class="skill-items">
+        <span class="skill-item">Firewall</span>
+        <span class="skill-item">IDS/IPS</span>
+        <span class="skill-item">VPN</span>
+        <span class="skill-item">Zero Trust</span>
+        <span class="skill-item">802.1X</span>
+        <span class="skill-item">IPsec</span>
+      </div>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.1s;">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Platforms & Tools</div>
+      <div class="skill-items">
+        <span class="skill-item">Cisco IOS</span>
+        <span class="skill-item">Juniper Junos</span>
+        <span class="skill-item">Wireshark</span>
+        <span class="skill-item">SolarWinds</span>
+        <span class="skill-item">PRTG</span>
+        <span class="skill-item">Ansible</span>
+      </div>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.2s;">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Cloud & Virtualization</div>
+      <div class="skill-items">
+        <span class="skill-item">AWS</span>
+        <span class="skill-item">Azure</span>
+        <span class="skill-item">SD-WAN</span>
+        <span class="skill-item">NFV</span>
+        <span class="skill-item">VMware NSX</span>
+        <span class="skill-item">GNS3</span>
+      </div>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.3s;">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">Automation</div>
+      <div class="skill-items">
+        <span class="skill-item">Python</span>
+        <span class="skill-item">Ansible</span>
+        <span class="skill-item">Terraform</span>
+        <span class="skill-item">NETCONF</span>
+        <span class="skill-item">YANG</span>
+        <span class="skill-item">REST APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section-wrap ruled">
+  <div class="section-header reveal">
+    <div class="section-num">03 — Projects</div>
+    <h2 class="section-title">Selected <em>Work</em></h2>
+  </div>
+  <div class="projects-list">
+    <div class="project-row reveal">
+      <div class="project-index">001</div>
+      <div>
+        <div class="project-row-title">Enterprise WAN Redesign</div>
+      </div>
+      <div class="project-row-desc">
+        Led full WAN architecture overhaul for a 3,000-seat enterprise across 12 sites. Migrated legacy MPLS to SD-WAN, reducing circuit costs by 40% and improving failover from 4hrs to under 15 minutes.
+      </div>
+      <div class="project-row-tags">
+        <span class="row-tag">SD-WAN</span>
+        <span class="row-tag">BGP</span>
+        <span class="row-tag">MPLS</span>
+      </div>
+    </div>
+    <div class="project-row reveal" style="transition-delay:0.05s;">
+      <div class="project-index">002</div>
+      <div>
+        <div class="project-row-title">National Fiber Backbone</div>
+      </div>
+      <div class="project-row-desc">
+        Designed and supervised deployment of 800km of fiber optic backbone. Implemented DWDM for 100Gbps capacity with N+1 redundancy at all critical nodes.
+      </div>
+      <div class="project-row-tags">
+        <span class="row-tag">DWDM</span>
+        <span class="row-tag">OTN</span>
+        <span class="row-tag">SDH</span>
+      </div>
+    </div>
+    <div class="project-row reveal" style="transition-delay:0.1s;">
+      <div class="project-index">003</div>
+      <div>
+        <div class="project-row-title">VoIP Platform Migration</div>
+      </div>
+      <div class="project-row-desc">
+        Migrated 5,000 PSTN endpoints to a unified VoIP platform. Designed SIP trunk architecture and QoS policies achieving 99.99% uptime over 18 months post-launch.
+      </div>
+      <div class="project-row-tags">
+        <span class="row-tag">SIP</span>
+        <span class="row-tag">VoIP</span>
+        <span class="row-tag">QoS</span>
+      </div>
+    </div>
+    <div class="project-row reveal" style="transition-delay:0.15s;">
+      <div class="project-index">004</div>
+      <div>
+        <div class="project-row-title">Zero Trust Network Access</div>
+      </div>
+      <div class="project-row-desc">
+        Architected a ZTNA framework for a financial services client. Integrated 802.1X, MFA, and micro-segmentation across 6 data centers with strict compliance requirements.
+      </div>
+      <div class="project-row-tags">
+        <span class="row-tag">Zero Trust</span>
+        <span class="row-tag">802.1X</span>
+        <span class="row-tag">Palo Alto</span>
+      </div>
+    </div>
+    <div class="project-row reveal" style="transition-delay:0.2s;">
+      <div class="project-index">005</div>
+      <div>
+        <div class="project-row-title">5G Core Network Lab</div>
+      </div>
+      <div class="project-row-desc">
+        Built a private 5G standalone testbed to validate NSA/SA deployment scenarios. Benchmarked sub-1ms latency for industrial IoT use cases across AMF, SMF, and UPF components.
+      </div>
+      <div class="project-row-tags">
+        <span class="row-tag">5G SA</span>
+        <span class="row-tag">NFV</span>
+        <span class="row-tag">O-RAN</span>
+      </div>
+    </div>
+    <div class="project-row reveal" style="transition-delay:0.25s;">
+      <div class="project-index">006</div>
+      <div>
+        <div class="project-row-title">NOC Automation Platform</div>
+      </div>
+      <div class="project-row-desc">
+        Developed an Ansible-based NetOps automation suite reducing manual configuration tasks by 70%. Integrated Grafana dashboards for real-time SLA monitoring across 200+ devices.
+      </div>
+      <div class="project-row-tags">
+        <span class="row-tag">Ansible</span>
+        <span class="row-tag">Python</span>
+        <span class="row-tag">Grafana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-wrap tinted ruled">
+  <div class="section-header reveal">
+    <div class="section-num">04 — Contact</div>
+    <h2 class="section-title">Let's <em>connect</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <p class="contact-intro">
+        Have a complex network challenge, an open role, or just want to talk telecom? I'm always open to a good conversation. Reach out through any channel below.
+      </p>
+      <div class="contact-channels">
+        <a href="https://outlook.live.com/mail/0/" class="contact-channel">
+          <span class="ch-label">Outlook</span>
+          <span class="ch-value">https://outlook.live.com/mail/0/</span>
+          <span class="ch-arrow">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/feed/" class="contact-channel">
+          <span class="ch-label">LinkedIn</span>
+          <span class="ch-value">https://www.linkedin.com/feed/</span>
+          <span class="ch-arrow">↗</span>
+        </a>
+        <a href="https://github.com/seyha53784" class="contact-channel">
+          <span class="ch-label">GitHub</span>
+          <span class="ch-value">https://github.com/seyha53784</span>
+          <span class="ch-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form reveal" style="transition-delay:0.15s;">
+      <div class="field">
+        <label>Name</label>
+        <input type="text" placeholder="Your name"/>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="field">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project or opportunity..."></textarea>
+      </div>
+      <button class="btn-fill" style="align-self:flex-start;" onclick="alert('Thanks! Connect this form to your backend.')">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 <span>Yoeung Seyha</span> — Network Engineer</div>
+  <a href="#hero" class="footer-back">Back to top ↑</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
